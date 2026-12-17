@@ -35,7 +35,9 @@ class CnecUtilTest {
         RaoResult raoResult = RaoResult.read(raoResultInputStream, cseCracCreationContext.getCrac());
 
         FlowCnec worstCnec = CnecUtil.getWorstCnec(cseCracCreationContext.getCrac(), raoResult);
-        assertEquals("French line 1", worstCnec.getName());
+        // FIXME : margins in RAOresults were incoherent, new Rao Result deserializer recomputes the true margin value, hence this change.
+        //  Previous worst cnec was "French line 1". Please modify accordingly.
+        assertEquals("basecase_branch_1", worstCnec.getName());
     }
 
 }
