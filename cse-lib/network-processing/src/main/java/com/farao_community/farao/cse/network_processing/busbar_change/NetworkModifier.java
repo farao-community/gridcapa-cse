@@ -203,6 +203,7 @@ public class NetworkModifier {
         final String newId = replaceSimpleBranchNode(transformer, side, bus.getId());
         final TwoWindingsTransformerAdder adder = initializeTwoWindingsTransformerAdderToMove(transformer, newId);
         setBranchAdderProperties(adder, transformer, side, bus);
+        adder.setRatedS(transformer.getRatedS()); // FIXME : to remove when fixed in PowSyBl core next version
         TwoWindingsTransformer newTransformer = adder.add();
         copyCurrentLimits(transformer, newTransformer);
         copyProperties(transformer, newTransformer);
